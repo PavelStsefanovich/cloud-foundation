@@ -1,0 +1,21 @@
+# Terragrunt & OpenTofu caches
+**/.terragrunt-cache/
+**/.terraform/
+**/.terraform.lock.hcl
+
+# Local state & plan files
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+
+# Generated files (generated dynamically by root.hcl)
+**/backend.tf
+**/provider.tf
+
+# OS / Editor files
+.DS_Store
+*.swp
+.idea/
+.vscode/

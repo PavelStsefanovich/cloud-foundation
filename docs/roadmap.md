@@ -1,0 +1,21 @@
+# Cloud Foundation Roadmap & Milestone Tracker
+
+> **For Humans & Agents:** Update this file whenever foundational modules or live stacks are added or modified.
+
+## Phase 1: Repository & Terragrunt Core Setup
+- [x] Create `AGENTS.md`, `README.md`, `docs/architecture.md`, and `docs/roadmap.md`
+- [x] Create `.agents/skills/terragrunt-ops/SKILL.md`
+- [x] Implement parent `live/aws/root.hcl` with hierarchical config loading (`account.hcl`, `env.hcl`, `region.hcl`) and S3 state backend (`use_lockfile = true`)
+
+## Phase 2: OpenTofu Reusable Module Catalog (`modules/aws/`)
+- [x] `modules/aws/dns-zone`: Route 53 public Hosted Zone + `/${env}/${aws_region}/dns/${project}/<domain>/*` SSM exports
+- [x] `modules/aws/acm-certificate`: ACM wildcard + apex certificate with automatic Route 53 DNS validation + `/${env}/${aws_region}/acm/${project}/<domain>/wildcard_cert_arn` SSM export
+- [x] `modules/aws/app-state-store`: Versioned, KMS-encrypted S3 bucket (`${aws_account_id}-${aws_region}-pulumi-state`) for Pulumi app state + `/${env}/${aws_region}/state/${project}/*` SSM exports
+- [x] `modules/aws/github-oidc`: GitHub Actions OIDC identity provider + per-repo IAM roles + `/${env}/${aws_region}/iam/*` SSM exports
+- [x] `modules/aws/account-budget`: AWS Budgets monthly cost threshold alert
+- [x] `modules/aws/shared-network`: Base VPC module (public/isolated subnets, free S3/DynamoDB Gateway Endpoints, optional NAT toggle) kept in catalog for future use
+
+## Phase 3: Live Account Stack Configurations (`live/aws/workloads/`)
+- [x] Configure `account.hcl` and `_global/` units (`route53-stsefanovich-com`, `acm-stsefanovich-com`, `app-state-store`, `github-oidc`, `account-budget`)
+- [x] Configure `prod/` and `dev/` environment hierarchies (without deploying VPC)
+- [x] Create GitHub Actions CI/CD workflows (`.github/workflows/ci.yml` and `.github/workflows/deploy.yml`)
