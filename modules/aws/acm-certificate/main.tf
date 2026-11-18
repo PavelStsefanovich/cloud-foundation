@@ -31,7 +31,7 @@ resource "aws_acm_certificate_validation" "this" {
 }
 
 resource "aws_ssm_parameter" "wildcard_cert_arn" {
-  name        = "/${var.environment}/${var.aws_region}/acm/${var.project_name}/${var.domain_name}/wildcard_cert_arn"
+  name        = "/${var.environment}/${var.aws_region}/${var.project_name}/acm/${var.domain_name}/wildcard_cert_arn"
   description = "Validated ACM Wildcard Certificate ARN for ${var.domain_name} and SANs"
   type        = "String"
   value       = aws_acm_certificate_validation.this.certificate_arn

@@ -14,11 +14,11 @@ locals {
   aws_account_id = local.account_vars.locals.aws_account_id
   env            = local.env_vars.locals.env
   aws_region     = local.region_vars.locals.aws_region
+  project_name   = "cloud-foundation"
 
   default_tags = {
     ManagedBy   = "Terragrunt-OpenTofu"
     Repository  = "cloud-foundation"
-    Account     = local.account_name
     Environment = local.env
   }
 }
@@ -60,4 +60,5 @@ inputs = {
   aws_region     = local.aws_region
   aws_account_id = local.aws_account_id
   environment    = local.env
+  project_name   = local.project_name
 }

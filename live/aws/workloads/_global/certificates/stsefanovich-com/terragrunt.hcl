@@ -7,7 +7,7 @@ locals {
 }
 
 dependency "dns_zone" {
-  config_path = "../route53-stsefanovich-com"
+  config_path = "../../dns-zones/stsefanovich-com"
 
   mock_outputs = {
     zone_id = "Z00000000000000000000"
@@ -16,7 +16,7 @@ dependency "dns_zone" {
 }
 
 terraform {
-  source = "../../../../../modules/aws/acm-certificate"
+  source = "../../../../../../modules/aws/acm-certificate"
 }
 
 inputs = {

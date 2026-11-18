@@ -6,7 +6,7 @@
 
 locals {
   name_prefix = "${var.environment}-${var.aws_region}-network-${var.project_name}"
-  ssm_base    = "/${var.environment}/${var.aws_region}/network/${var.project_name}"
+  ssm_base    = "/${var.environment}/${var.aws_region}/${var.project_name}/network"
 }
 
 resource "aws_vpc" "this" {

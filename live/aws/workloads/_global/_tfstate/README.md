@@ -19,7 +19,7 @@ When `remote_state` uses `backend = "s3"` and the target bucket does not yet exi
 | **Bucket Policy** | Denies non-TLS (`aws:SecureTransport = false`) requests |
 | **State Locking** | Native S3 `.tflock` objects (`use_lockfile = true` in `root.hcl`); **no DynamoDB table** is created |
 
-State files are stored under `<relative_unit_path>/terraform.tfstate` (e.g., `workloads/_global/route53-stsefanovich-com/terraform.tfstate`).
+State files are stored under `<relative_unit_path>/terraform.tfstate` (e.g., `workloads/_global/dns-zones/stsefanovich-com/terraform.tfstate`).
 
 ---
 

@@ -1,5 +1,5 @@
 locals {
-  ssm_base = "/${var.environment}/${var.aws_region}/state/${var.project_name}"
+  ssm_base = "/${var.environment}/${var.aws_region}/${var.project_name}/state"
 }
 
 resource "aws_kms_key" "pulumi_state" {

@@ -7,7 +7,7 @@ locals {
 }
 
 terraform {
-  source = "../../../../../modules/aws/dns-zone"
+  source = "../../../../../../modules/aws/dns-zone"
 }
 
 inputs = {

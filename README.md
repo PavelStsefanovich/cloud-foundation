@@ -6,8 +6,8 @@ Multi-cloud, multi-account, and multi-environment foundational infrastructure ma
 
 This repository provisions and manages shared, account-level and environment-level cloud prerequisites consumed by multiple independent downstream repositories and projects (such as the `family` repository and other future workloads):
 
-- **Route 53 Hosted Zones** (e.g., `route53-stsefanovich-com` for `stsefanovich.com`)
-- **Shared Wildcard ACM Certificates** (e.g., `acm-stsefanovich-com` for `*.stsefanovich.com` + `stsefanovich.com` in `us-east-1`)
+- **Route 53 Hosted Zones** (e.g., `dns-zones/stsefanovich-com` for `stsefanovich.com`)
+- **Shared Wildcard ACM Certificates** (e.g., `certificates/stsefanovich-com` for `*.stsefanovich.com` + `stsefanovich.com` in `us-east-1`)
 - **Application Remote State Storage (S3 + KMS for Pulumi stacks)**
 - **GitHub Actions AWS OIDC Provider & Per-Repository Least-Privilege IAM Roles**
 - **Account Cost Guardrails (AWS Budgets Alerts)**
@@ -24,7 +24,7 @@ cloud-foundation/
 │   ├── aws/
 │   │   ├── dns-zone/
 │   │   ├── acm-certificate/
-│   │   ├── app-state-store/
+│   │   ├── pulumi-state-store/
 │   │   ├── github-oidc/
 │   │   ├── account-budget/
 │   │   └── shared-network/          # Base VPC module (catalog only; not instantiated in live/)
@@ -43,7 +43,7 @@ cloud-foundation/
 ## Quickstart Commands
 
 ### 1. Apply All Account Resources in One Go (DAG Order)
-Terragrunt resolves dependencies automatically (e.g., applying `route53-stsefanovich-com` before `acm-stsefanovich-com`):
+Terragrunt resolves dependencies automatically (e.g., applying `dns-zones/stsefanovich-com` before `certificates/stsefanovich-com`):
 
 ```bash
 cd live/aws/workloads
@@ -53,7 +53,7 @@ terragrunt run-all apply
 
 ### 2. Apply a Single Resource Unit
 ```bash
-cd live/aws/workloads/_global/route53-stsefanovich-com
+cd live/aws/workloads/_global/dns-zones/stsefanovich-com
 terragrunt plan
 terragrunt apply
 ```

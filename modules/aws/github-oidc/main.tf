@@ -46,11 +46,11 @@ resource "aws_iam_role_policy_attachment" "repo_deploy" {
 }
 
 locals {
-  ssm_base = "/${var.environment}/${var.aws_region}/iam"
+  ssm_base = "/${var.environment}/${var.aws_region}/${var.project_name}/iam"
 }
 
 resource "aws_ssm_parameter" "oidc_provider_arn" {
-  name        = "${local.ssm_base}/${var.project_name}/github_oidc_provider_arn"
+  name        = "${local.ssm_base}/github_oidc_provider_arn"
   description = "GitHub Actions OIDC Identity Provider ARN"
   type        = "String"
   value       = aws_iam_openid_connect_provider.github.arn

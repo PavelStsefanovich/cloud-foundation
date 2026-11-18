@@ -10,7 +10,7 @@ locals {
 }
 
 terraform {
-  source = "../../../../../modules/aws/app-state-store"
+  source = "../../../../../modules/aws/pulumi-state-store"
 }
 
 inputs = {

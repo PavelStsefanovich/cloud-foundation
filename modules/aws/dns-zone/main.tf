@@ -1,5 +1,5 @@
 locals {
-  ssm_base = "/${var.environment}/${var.aws_region}/dns/${var.project_name}/${var.domain_name}"
+  ssm_base = "/${var.environment}/${var.aws_region}/${var.project_name}/dns/${var.domain_name}"
 }
 
 resource "aws_route53_zone" "this" {

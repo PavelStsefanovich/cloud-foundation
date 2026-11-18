@@ -26,7 +26,9 @@ description: >-
 
 ## 2. All-in-One Deployment (`terragrunt run-all`)
 
-Before running for the first time, ensure `aws_account_id` and `billing_alert_email` in `live/aws/workloads/account.hcl` are set to your real AWS account values.
+Before running for the first time:
+1. Ensure `aws_account_id`, `billing_alert_email`, and `github_owner` in `live/aws/workloads/account.hcl` are set to your real values.
+2. Check `live/aws/workloads/_global/README.md` and unit `README.md` files for manual prerequisites (for example, registering `stsefanovich.com` in AWS Route 53 Domains and importing the auto-created hosted zone in `dns-zones/stsefanovich-com` before `run-all apply` so no duplicate zone is created and ACM DNS validation does not time out).
 
 ```bash
 cd live/aws/workloads
@@ -37,7 +39,7 @@ terragrunt run-all apply
 ## 3. Single-Unit Deployment
 
 ```bash
-cd live/aws/workloads/_global/route53-stsefanovich-com
+cd live/aws/workloads/_global/dns-zones/stsefanovich-com
 terragrunt plan
 terragrunt apply
 ```
