@@ -27,7 +27,7 @@ Downstream application repositories (such as the `family` repo and other future 
 | `/global/us-east-1/cloud-foundation/dns/<domain>/zone_id` | `String` | Route 53 Hosted Zone ID (e.g., for `stsefanovich.com`) | `_global/dns-zones/stsefanovich-com` |
 | `/global/us-east-1/cloud-foundation/dns/<domain>/name_servers` | `StringList` | Authoritative NS records for domain registrar | `_global/dns-zones/stsefanovich-com` |
 | `/global/us-east-1/cloud-foundation/acm/<domain>/wildcard_cert_arn` | `String` | `us-east-1` ACM Certificate ARN covering `<domain>` + `*.<domain>` | `_global/certificates/stsefanovich-com` |
-| `/global/us-east-1/cloud-foundation/state/pulumi_bucket_name` | `String` | S3 bucket name (`${aws_account_id}-us-east-1-pulumi-state`) for Pulumi app state | `_global/pulumi-state-store` |
-| `/global/us-east-1/cloud-foundation/state/pulumi_kms_key_arn` | `String` | KMS Key ARN for encrypting Pulumi secrets and state | `_global/pulumi-state-store` |
+| `/global/us-east-1/cloud-foundation/pulumi-state/bucket_name` | `String` | S3 bucket name (`${aws_account_id}-us-east-1-pulumi-state`) for Pulumi app state | `_global/pulumi-state-store` |
+| `/global/us-east-1/cloud-foundation/pulumi-state/kms_key_arn` | `String` | KMS Key ARN for encrypting Pulumi secrets and state | `_global/pulumi-state-store` |
 | `/global/us-east-1/cloud-foundation/iam/github_oidc_provider_arn` | `String` | IAM OIDC Provider ARN for `token.actions.githubusercontent.com` | `_global/github-oidc` |
 | `/global/us-east-1/cloud-foundation/iam/family/deploy_role_arn` | `String` | IAM Role ARN assumed by GitHub Actions in the `family` repository | `_global/github-oidc` |

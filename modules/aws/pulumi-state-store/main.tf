@@ -1,5 +1,5 @@
 locals {
-  ssm_base = "/${var.environment}/${var.aws_region}/${var.project_name}/state"
+  ssm_base = "/${var.environment}/${var.aws_region}/${var.project_name}/pulumi-state"
 }
 
 resource "aws_kms_key" "pulumi_state" {
@@ -9,7 +9,7 @@ resource "aws_kms_key" "pulumi_state" {
 }
 
 resource "aws_kms_alias" "pulumi_state" {
-  name          = "alias/${var.environment}-${var.aws_region}-state-${var.project_name}-pulumi"
+  name          = "alias/${var.environment}-${var.aws_region}-pulumi-state"
   target_key_id = aws_kms_key.pulumi_state.key_id
 }
 
@@ -44,14 +44,14 @@ resource "aws_s3_bucket_public_access_block" "pulumi_state" {
 }
 
 resource "aws_ssm_parameter" "pulumi_bucket_name" {
-  name        = "${local.ssm_base}/pulumi_bucket_name"
+  name        = "${local.ssm_base}/bucket_name"
   description = "S3 Bucket Name for Pulumi Application Remote State"
   type        = "String"
   value       = aws_s3_bucket.pulumi_state.id
 }
 
 resource "aws_ssm_parameter" "pulumi_kms_key_arn" {
-  name        = "${local.ssm_base}/pulumi_kms_key_arn"
+  name        = "${local.ssm_base}/kms_key_arn"
   description = "KMS Key ARN for Pulumi Application State and Secrets"
   type        = "String"
   value       = aws_kms_key.pulumi_state.arn

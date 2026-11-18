@@ -57,9 +57,9 @@ resource "aws_ssm_parameter" "oidc_provider_arn" {
 }
 
 resource "aws_ssm_parameter" "role_arns" {
-  for_each    = aws_iam_role.repo_deploy
+  for_each    = var.repository_roles
   name        = "${local.ssm_base}/${each.key}/deploy_role_arn"
   description = "GitHub Actions deploy IAM Role ARN for ${each.key}"
   type        = "String"
-  value       = each.value.arn
+  value       = aws_iam_role.repo_deploy[each.key].arn
 }
