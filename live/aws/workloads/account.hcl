@@ -7,5 +7,5 @@ locals {
   account_name        = "workloads"
   aws_account_id      = "<aws_account_id>"
   billing_alert_email = "alerts@example.com"
-  github_owner        = "pavel"
+  github_owner        = "PavelStsefanovich"
 }

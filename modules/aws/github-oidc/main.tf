@@ -25,10 +25,12 @@ data "aws_iam_policy_document" "assume_role" {
     condition {
       test     = "StringLike"
       variable = "token.actions.githubusercontent.com:sub"
-      values = [
+      values = each.value.allow_any_subject ? tolist([
+        "repo:${var.github_owner}/${each.value.repo_name}:*"
+      ]) : tolist([
         for branch in each.value.allowed_branches :
         "repo:${var.github_owner}/${each.value.repo_name}:ref:refs/heads/${branch}"
-      ]
+      ])
     }
   }
 }
@@ -40,9 +42,16 @@ resource "aws_iam_role" "repo_deploy" {
 }
 
 resource "aws_iam_role_policy_attachment" "repo_deploy" {
-  for_each   = var.repository_roles
+  for_each   = { for k, v in var.repository_roles : k => v if v.managed_policy_arn != null }
   role       = aws_iam_role.repo_deploy[each.key].name
   policy_arn = each.value.managed_policy_arn
+}
+
+resource "aws_iam_role_policy" "repo_deploy_inline" {
+  for_each = { for k, v in var.repository_roles : k => v if v.inline_policy_json != null }
+  name     = "${each.value.role_name}-inline"
+  role     = aws_iam_role.repo_deploy[each.key].id
+  policy   = each.value.inline_policy_json
 }
 
 locals {

@@ -8,10 +8,10 @@
 - [x] Implement parent `live/aws/root.hcl` with hierarchical config loading (`account.hcl`, `env.hcl`, `region.hcl`) and S3 state backend (`use_lockfile = true`)
 
 ## Phase 2: OpenTofu Reusable Module Catalog (`modules/aws/`)
-- [x] `modules/aws/dns-zone`: Route 53 public Hosted Zone + `/${env}/${aws_region}/dns/${project}/<domain>/*` SSM exports
-- [x] `modules/aws/acm-certificate`: ACM wildcard + apex certificate with automatic Route 53 DNS validation + `/${env}/${aws_region}/acm/${project}/<domain>/wildcard_cert_arn` SSM export
-- [x] `modules/aws/pulumi-state-store`: Versioned, KMS-encrypted S3 bucket (`${aws_account_id}-${aws_region}-pulumi-state`) for Pulumi app state + `/${env}/${aws_region}/state/${project}/*` SSM exports
-- [x] `modules/aws/github-oidc`: GitHub Actions OIDC identity provider + per-repo IAM roles + `/${env}/${aws_region}/iam/*` SSM exports
+- [x] `modules/aws/dns-zone`: Route 53 public Hosted Zone + `/${env}/${aws_region}/${project}/dns/<domain>/*` SSM exports
+- [x] `modules/aws/acm-certificate`: ACM wildcard + apex certificate with automatic Route 53 DNS validation + `/${env}/${aws_region}/${project}/acm/<domain>/wildcard_cert_arn` SSM export
+- [x] `modules/aws/pulumi-state-store`: Versioned, KMS-encrypted S3 bucket (`${aws_account_id}-${aws_region}-pulumi-state`) for Pulumi app state + `/${env}/${aws_region}/${project}/pulumi-state/*` SSM exports
+- [x] `modules/aws/github-oidc`: GitHub Actions OIDC identity provider + per-repo IAM roles + `/${env}/${aws_region}/${project}/iam/*` SSM exports
 - [x] `modules/aws/account-budget`: AWS Budgets monthly cost threshold alert
 - [x] `modules/aws/shared-network`: Base VPC module (public/isolated subnets, free S3/DynamoDB Gateway Endpoints, optional NAT toggle) kept in catalog for future use
 

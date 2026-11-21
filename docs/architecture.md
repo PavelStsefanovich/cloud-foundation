@@ -8,13 +8,13 @@
 2. **Naming Conventions:**
    - **S3 Buckets:** `${aws_account_id}-${aws_region}-<purpose>` (e.g., `${aws_account_id}-${aws_region}-tfstate`, `${aws_account_id}-${aws_region}-pulumi-state`).
    - **Regional / Environment Resources:** `${env}-${aws_region}-<class_or_group>-<project_or_repo>-<purpose_or_name>`.
-   - **SSM Parameters:** `/${env}/${aws_region}/<class_or_group>/<project_or_repo>/<purpose_or_name>`.
+   - **SSM Parameters:** `/${env}/${aws_region}/${project_name}/<category>/<additional_identifiers_as_needed>/<parameter_name>`.
 3. **Per-Cloud `live/<provider>/root.hcl` + DAG Execution (`terragrunt run-all`):**
    - Each cloud root (such as `live/aws/root.hcl`) dynamically reads `account.hcl`, `env.hcl`, and `region.hcl` from the directory hierarchy.
    - Automatically generates `provider.tf` and `backend.tf` (using S3 native state locking `use_lockfile = true`).
    - Child units declare `dependency` blocks so `terragrunt run-all apply` executes the Directed Acyclic Graph (DAG) in the exact dependency order while keeping each unit's `.tfstate` isolated in S3.
 4. **Loosely Coupled Cross-Repo Contract via AWS SSM Parameter Store:**
-   - Every foundational resource needed by downstream Pulumi or OpenTofu application repos exports its identifier to AWS SSM Parameter Store following `/${env}/${aws_region}/<class_or_group>/<project_or_repo>/<purpose_or_name>`.
+   - Every foundational resource needed by downstream Pulumi or OpenTofu application repos exports its identifier to AWS SSM Parameter Store following `/${env}/${aws_region}/${project_name}/<category>/<additional_identifiers_as_needed>/<parameter_name>`.
 
 ---
 

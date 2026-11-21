@@ -15,16 +15,18 @@ variable "project_name" {
 }
 
 variable "github_owner" {
-  description = "GitHub username or organization name (e.g., pavel)"
+  description = "GitHub username or organization name (e.g., PavelStsefanovich)"
   type        = string
 }
 
 variable "repository_roles" {
-  description = "Map of role logical names to GitHub repository names and policy ARNs"
+  description = "Map of role logical names to GitHub repository names, OIDC subject constraints, and IAM policies"
   type = map(object({
     repo_name          = string
     role_name          = string
     allowed_branches   = optional(list(string), ["main"])
-    managed_policy_arn = optional(string, "arn:aws:iam::aws:policy/PowerUserAccess")
+    allow_any_subject  = optional(bool, false)
+    managed_policy_arn = optional(string, null)
+    inline_policy_json = optional(string, null)
   }))
 }
