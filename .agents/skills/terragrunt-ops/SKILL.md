@@ -27,7 +27,7 @@ description: >-
 ## 2. All-in-One Deployment (`terragrunt run-all`)
 
 Before running for the first time:
-1. Ensure `aws_account_id`, `billing_alert_email`, and `github_owner` in `live/aws/workloads/account.hcl` are set to your real values.
+1. Ensure `AWS_ACCOUNT_ID` and `BILLING_ALERT_EMAIL` are exported in your environment (for example via `.env` copied from `.env.example` — `set -a && source .env && set +a`), and confirm `github_owner` in `live/aws/workloads/account.hcl` matches your GitHub account.
 2. Check `live/aws/workloads/_global/README.md` and unit `README.md` files for manual prerequisites (for example, registering `stsefanovich.com` in AWS Route 53 Domains and importing the auto-created hosted zone in `dns-zones/stsefanovich-com` before `run-all apply` so no duplicate zone is created and ACM DNS validation does not time out).
 
 ```bash

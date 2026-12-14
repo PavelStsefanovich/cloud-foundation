@@ -19,3 +19,8 @@
 - [x] Configure `account.hcl` and `_global/` units (`dns-zones/stsefanovich-com`, `certificates/stsefanovich-com`, `pulumi-state-store`, `github-oidc`, `account-budget`)
 - [x] Configure `prod/` and `dev/` environment hierarchies (without deploying VPC)
 - [x] Create GitHub Actions CI/CD workflows (`.github/workflows/ci.yml` and `.github/workflows/deploy.yml`)
+
+## Phase 4: Public-Repo Sanitization & Portfolio Workload Onboarding
+- [x] Externalize `aws_account_id` and `billing_alert_email` in `live/aws/workloads/account.hcl` via `get_env()` (`.env.example` + `.gitignore`) and scrub hardcoded account IDs from docs with zero infrastructure drift
+- [x] Add least-privilege `portfolio` GitHub OIDC deploy role (`global-us-east-1-iam-portfolio-deploy`) to `live/aws/workloads/_global/github-oidc/terragrunt.hcl` and update SSM contract docs
+- [ ] Run `terragrunt run-all plan` (confirm zero drift on existing units) and apply `_global/github-oidc` on workstation

@@ -35,4 +35,7 @@ jobs:
 
       - name: Terragrunt Run-All Apply
         working-directory: live/aws/workloads
+        env:
+          AWS_ACCOUNT_ID: ${{ secrets.AWS_ACCOUNT_ID }}
+          BILLING_ALERT_EMAIL: ${{ secrets.BILLING_ALERT_EMAIL }}
         run: terragrunt run-all apply --terragrunt-non-interactive

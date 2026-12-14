@@ -1,11 +1,11 @@
 # ---------------------------------------------------------------------------------------------------------------------
 # ACCOUNT-LEVEL CONFIGURATION (AWS Workloads Account)
-# Update `aws_account_id`, `billing_alert_email`, and `github_owner` before initial `terragrunt run-all apply`.
+# Provide AWS_ACCOUNT_ID and BILLING_ALERT_EMAIL via environment variables (see .env.example) before running Terragrunt.
 # ---------------------------------------------------------------------------------------------------------------------
 
 locals {
   account_name        = "workloads"
-  aws_account_id      = "<aws_account_id>"
-  billing_alert_email = "alerts@example.com"
+  aws_account_id      = get_env("AWS_ACCOUNT_ID")
+  billing_alert_email = get_env("BILLING_ALERT_EMAIL")
   github_owner        = "PavelStsefanovich"
 }

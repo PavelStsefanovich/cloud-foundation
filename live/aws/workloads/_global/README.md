@@ -2,6 +2,9 @@
 
 Account-wide and `us-east-1` foundational units for the `workloads` AWS account (`<aws_account_id>`).
 
+> [!NOTE]
+> Export `AWS_ACCOUNT_ID` and `BILLING_ALERT_EMAIL` (or `set -a && source .env && set +a` from `.env.example`) before running any `terragrunt` commands.
+
 > [!WARNING]
 > **Complete prerequisite manual steps before running `terragrunt run-all apply`.**
 > Several units below depend on one-time manual setup or external state. Running `run-all apply` before completing them can create duplicate resources or cause units (such as `certificates/stsefanovich-com`) to hang waiting for DNS validation.

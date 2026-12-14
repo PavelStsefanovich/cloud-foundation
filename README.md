@@ -42,6 +42,8 @@ cloud-foundation/
 
 ## Quickstart Commands
 
+> **Prerequisite:** Copy `.env.example` to `.env` (gitignored), populate `AWS_ACCOUNT_ID` and `BILLING_ALERT_EMAIL`, and export them (`set -a && source .env && set +a`) before running Terragrunt.
+
 ### 1. Apply All Account Resources in One Go (DAG Order)
 Terragrunt resolves dependencies automatically (e.g., applying `dns-zones/stsefanovich-com` before `certificates/stsefanovich-com`):
 
