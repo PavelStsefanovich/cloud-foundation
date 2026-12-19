@@ -300,6 +300,12 @@ inputs = {
             Resource = "*"
           },
           {
+            Sid      = "Cognito"
+            Effect   = "Allow"
+            Action   = "cognito-idp:*"
+            Resource = "*"
+          },
+          {
             Sid    = "SesDomainIdentity"
             Effect = "Allow"
             Action = [
@@ -355,6 +361,20 @@ inputs = {
             Effect   = "Allow"
             Action   = "logs:DescribeLogGroups"
             Resource = "arn:aws:logs:${local.aws_region}:${local.aws_account_id}:log-group:*"
+          },
+          {
+            Sid    = "CloudWatchLogsDelivery"
+            Effect = "Allow"
+            Action = [
+              "logs:CreateLogDelivery",
+              "logs:GetLogDelivery",
+              "logs:UpdateLogDelivery",
+              "logs:DeleteLogDelivery",
+              "logs:ListLogDeliveries",
+              "logs:PutResourcePolicy",
+              "logs:DescribeResourcePolicies",
+            ]
+            Resource = "*"
           },
           {
             Sid    = "IamManagePortfolioRoles"
