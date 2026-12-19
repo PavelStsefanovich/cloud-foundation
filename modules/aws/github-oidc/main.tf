@@ -23,14 +23,16 @@ data "aws_iam_policy_document" "assume_role" {
     }
 
     condition {
-      test     = "StringLike"
+      test     = each.value.allow_any_subject ? "StringLike" : "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
       values = each.value.allow_any_subject ? tolist([
         "repo:${var.github_owner}/${each.value.repo_name}:*"
-      ]) : tolist([
-        for branch in each.value.allowed_branches :
-        "repo:${var.github_owner}/${each.value.repo_name}:ref:refs/heads/${branch}"
-      ])
+        ]) : (
+        length(each.value.allowed_subjects) > 0 ? tolist(each.value.allowed_subjects) : tolist([
+          for branch in each.value.allowed_branches :
+          "repo:${var.github_owner}/${each.value.repo_name}:ref:refs/heads/${branch}"
+        ])
+      )
     }
   }
 }

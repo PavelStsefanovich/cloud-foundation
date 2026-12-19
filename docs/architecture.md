@@ -30,5 +30,5 @@ Downstream application repositories (such as the `family` repo and other future 
 | `/global/us-east-1/cloud-foundation/pulumi-state/bucket_name` | `String` | S3 bucket name (`${aws_account_id}-us-east-1-pulumi-state`) for Pulumi app state | `_global/pulumi-state-store` |
 | `/global/us-east-1/cloud-foundation/pulumi-state/kms_key_arn` | `String` | KMS Key ARN for encrypting Pulumi secrets and state | `_global/pulumi-state-store` |
 | `/global/us-east-1/cloud-foundation/iam/github_oidc_provider_arn` | `String` | IAM OIDC Provider ARN for `token.actions.githubusercontent.com` | `_global/github-oidc` |
-| `/global/us-east-1/cloud-foundation/iam/family/deploy_role_arn` | `String` | IAM Role ARN assumed by GitHub Actions in the `family` repository | `_global/github-oidc` |
-| `/global/us-east-1/cloud-foundation/iam/portfolio/deploy_role_arn` | `String` | IAM Role ARN assumed by GitHub Actions in the `portfolio` repository | `_global/github-oidc` |
+| `/global/us-east-1/cloud-foundation/iam/family/deploy_role_arn` | `String` | App-CD-only OIDC Role ARN (`environment:prod`, `StringEquals`) for the `family` repository (infra ops run manually on workstation) | `_global/github-oidc` |
+| `/global/us-east-1/cloud-foundation/iam/portfolio/deploy_role_arn` | `String` | App-CD-only OIDC Role ARN (`environment:prod`, `StringEquals`) for the `portfolio` repository (infra ops run manually on workstation) | `_global/github-oidc` |

@@ -22,5 +22,6 @@
 
 ## Phase 4: Public-Repo Sanitization & Portfolio Workload Onboarding
 - [x] Externalize `aws_account_id` and `billing_alert_email` in `live/aws/workloads/account.hcl` via `get_env()` (`.env.example` + `.gitignore`) and scrub hardcoded account IDs from docs with zero infrastructure drift
-- [x] Add least-privilege `portfolio` GitHub OIDC deploy role (`global-us-east-1-iam-portfolio-deploy`) to `live/aws/workloads/_global/github-oidc/terragrunt.hcl` and update SSM contract docs
-- [ ] Run `terragrunt run-all plan` (confirm zero drift on existing units) and apply `_global/github-oidc` on workstation
+- [x] Add `portfolio` GitHub OIDC deploy role (`global-us-east-1-iam-portfolio-deploy`) to `live/aws/workloads/_global/github-oidc/terragrunt.hcl` and update SSM contract docs
+- [x] Harden `modules/aws/github-oidc` (`allowed_subjects` + `StringEquals` with no-wildcard validation) and narrow both `portfolio` and `family` OIDC roles to minimal App-CD-only permissions (`environment:prod`, no `iam:*`/Pulumi state/KMS/DNS/Cognito/SES; infra ops stay manual on workstation)
+- [ ] Run `terragrunt plan` / `terragrunt apply` in `live/aws/workloads/_global/github-oidc` on workstation (after `aws sso login --profile workloads`) and confirm zero drift on remaining units
